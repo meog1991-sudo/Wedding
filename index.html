@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روزشمار عروسی ما ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Vazirmatn',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#f7ede2,#f5cac3,#f28482);
+overflow:hidden;
+}
+
+.container{
+width:90%;
+max-width:700px;
+text-align:center;
+padding:30px;
+backdrop-filter:blur(12px);
+background:rgba(255,255,255,.25);
+border-radius:30px;
+box-shadow:0 10px 40px rgba(0,0,0,.15);
+}
+
+h1{
+font-size:2.4rem;
+color:#fff;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:white;
+font-size:1.1rem;
+margin-bottom:25px;
+}
+
+.photo{
+width:220px;
+height:220px;
+margin:auto;
+border-radius:50%;
+overflow:hidden;
+border:6px solid rgba(255,255,255,.8);
+box-shadow:0 0 30px rgba(255,255,255,.5);
+margin-bottom:25px;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.box{
+background:white;
+padding:15px;
+border-radius:20px;
+min-width:110px;
+}
+
+.number{
+font-size:2rem;
+font-weight:bold;
+color:#d6336c;
+}
+
+.label{
+color:#555;
+margin-top:5px;
+}
+
+.footer{
+margin-top:25px;
+font-size:1.1rem;
+color:white;
+}
+
+.date{
+margin-top:10px;
+color:#fff;
+opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="photo">
+<img src="https://ibb.co/1thPfnJz">
+</div>
+
+<h1>تا روزی که کنار هم زندگی‌مان را شروع می‌کنیم ❤️</h1>
+
+<div class="subtitle">
+روزشمار عروسی ما
+</div>
+
+<div class="countdown">
+
+<div class="box">
+<div id="days" class="number">0</div>
+<div class="label">روز</div>
+</div>
+
+<div class="box">
+<div id="hours" class="number">0</div>
+<div class="label">ساعت</div>
+</div>
+
+<div class="box">
+<div id="minutes" class="number">0</div>
+<div class="label">دقیقه</div>
+</div>
+
+<div class="box">
+<div id="seconds" class="number">0</div>
+<div class="label">ثانیه</div>
+</div>
+
+</div>
+
+<div class="footer">
+تو، من و یک شروع همیشگی...
+</div>
+
+<div class="date">
+1 آبان 1405 | 1 November 2026
+</div>
+
+</div>
+
+<script>
+
+const weddingDate = new Date("2026-11-01T00:00:00");
+
+function updateCountdown(){
+
+const now = new Date();
+
+const diff = weddingDate - now;
+
+const days = Math.floor(diff/(1000*60*60*24));
+const hours = Math.floor((diff/(1000*60*60))%24);
+const minutes = Math.floor((diff/(1000*60)%60));
+const seconds = Math.floor((diff/1000)%60);
+
+document.getElementById("days").innerText=days;
+document.getElementById("hours").innerText=hours;
+document.getElementById("minutes").innerText=minutes;
+document.getElementById("seconds").innerText=seconds;
+
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+</script>
+
+</body>
+</html>
